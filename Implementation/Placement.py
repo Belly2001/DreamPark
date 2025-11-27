@@ -1,5 +1,8 @@
-from Voiture import Voiture
-from Place import Place
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from Place import Place
+    from Voiture import Voiture
 
 class Placement:
     """

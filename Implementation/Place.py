@@ -1,4 +1,7 @@
-import Placement
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from Placement import Placement
 
 class Place:
     """
