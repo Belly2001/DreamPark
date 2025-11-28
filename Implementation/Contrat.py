@@ -1,5 +1,5 @@
-from Client import Client
-from Abonnement import Abonnement
+from .Client import Client
+from .Abonnement import Abonnement
 
 class Contrat:
     """
