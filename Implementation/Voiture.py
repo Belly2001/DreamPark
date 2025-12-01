@@ -2,64 +2,79 @@ from datetime import datetime
 
 class Voiture:
     """
-    Représente une voiture entrant ou sortant du parking.
+    La classe Voiture représente un véhicule entrant ou sortant du parking
+    DreamPark. Chaque voiture est identifiée par son immatriculation et
+    possède des caractéristiques physiques (hauteur et longueur) permettant
+    de vérifier sa compatibilité avec les places disponibles.
 
-    Une voiture est identifiée par son immatriculation et possède des
-    caractéristiques physiques (hauteur, longueur) permettant de vérifier
-    la compatibilité avec les places disponibles.
-
-    Attributs
-    ---------
-    immatriculation : str
-        Numéro d'immatriculation unique du véhicule.
-    hauteur : float | int
-        Hauteur de la voiture, utilisée pour le contrôle des places adaptées.
-    longueur : float | int
-        Longueur de la voiture, utilisée pour le contrôle des places adaptées.
-    estDansParking : bool
-        Indique si la voiture est actuellement présente dans le parking.
+    La voiture possède également un état indiquant si elle se trouve
+    actuellement ou non dans le parking.
     """
 
     def __init__(self, immatriculation, hauteur, longueur):
         """
-        Initialise une nouvelle voiture.
+        Constructeur de la classe Voiture.
 
-        Parameters
-        ----------
-        immatriculation : str
-            Immatriculation du véhicule.
-        hauteur : float | int
-            Hauteur du véhicule.
-        longueur : float | int
-            Longueur du véhicule.
+        Cette méthode initialise un véhicule en enregistrant :
+        - son immatriculation, utilisée comme identifiant unique ;
+        - sa hauteur et sa longueur, nécessaires pour vérifier si la voiture
+          peut être garée dans une place donnée ;
+        - son état initial (hors du parking), car elle n’est pas garée lors
+          de sa création.
+
+        Ce constructeur prépare ainsi la voiture à être gérée par le système
+        de parking, que ce soit pour l’entrée, la sortie ou la compatibilité.
         """
-        self.immatriculation = immatriculation
-        self.hauteur = hauteur
-        self.longueur = longueur
-        self.estDansParking = False   # Valeur par défaut : la voiture n’est pas encore garée
+        pass
 
     # ----- Getters -----
 
     def getImmatriculation(self):
-        """Retourne l'immatriculation de la voiture."""
-        return self.immatriculation
-    
+        """
+        Retourne l’immatriculation de la voiture.
+
+        Ce getter permet d’accéder à l’identifiant unique du véhicule,
+        indispensable pour l’identifier dans le parking ou les placements.
+        """
+        pass
+
     def getHauteur(self):
-        """Retourne la hauteur de la voiture."""
-        return self.hauteur
-    
+        """
+        Retourne la hauteur du véhicule.
+
+        Cette information est utilisée lors de la recherche d’une place
+        compatible au sein du parking.
+        """
+        pass
+
     def getLongueur(self):
-        """Retourne la longueur de la voiture."""
-        return self.longueur
-    
+        """
+        Retourne la longueur du véhicule.
+
+        La longueur est un paramètre essentiel pour vérifier la compatibilité
+        d’une place avant de garer le véhicule.
+        """
+        pass
+
     def getEstDansParking(self):
-        """Indique si la voiture est actuellement dans le parking."""
-        return self.estDansParking
+        """
+        Indique si la voiture est actuellement garée dans le parking.
+
+        Cette méthode permet au système de savoir si la voiture occupe une place
+        ou non, ce qui est crucial pour la gestion des flux d’entrée et sortie.
+        """
+        pass
 
     def __repr__(self):
-        """Représentation textuelle du véhicule (utile pour le débogage)."""
-        return (
-            f"<Voiture immatriculation={self.immatriculation}, "
-            f"hauteur={self.hauteur}, longueur={self.longueur}, "
-            f"estDansParking={self.estDansParking}>"
-        )
+        """
+        Fournit une représentation textuelle du véhicule.
+
+        Cette représentation inclut :
+        - l’immatriculation,
+        - les dimensions du véhicule,
+        - son état (dans le parking ou non).
+
+        Elle est principalement utilisée pour le débogage et l’affichage
+        d’informations techniques lors des tests ou du suivi interne.
+        """
+        pass
