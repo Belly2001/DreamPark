@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module Acces</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">Acces</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cuser%5Cpython_projet%5Cimplementation%5Cacces.py">c:\users\user\python_projet\implementation\acces.py</a></td></tr></table>
+    <p></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="Acces.html#Acces">Acces</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Acces">class <strong>Acces</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Acces">Acces</a>(idAcces,&nbsp;parking,&nbsp;camera=None,&nbsp;borne=None,&nbsp;panneau=None)<br>
+&nbsp;<br>
+Point&nbsp;d'accès&nbsp;relié&nbsp;à&nbsp;un&nbsp;Parking,&nbsp;avec&nbsp;caméra,&nbsp;borne,&nbsp;panneau.<br>
+&nbsp;<br>
+Attributs<br>
+---------<br>
+idAcces&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Identifiant&nbsp;de&nbsp;l'accès.<br>
+parking&nbsp;:&nbsp;Parking<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Référence&nbsp;vers&nbsp;le&nbsp;parking.<br>
+camera&nbsp;:&nbsp;Camera&nbsp;|&nbsp;None<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Caméra&nbsp;de&nbsp;lecture&nbsp;de&nbsp;plaque&nbsp;(optionnelle).<br>
+borne&nbsp;:&nbsp;BorneTicket&nbsp;|&nbsp;None<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Borne&nbsp;de&nbsp;ticket/paiement&nbsp;(optionnelle).<br>
+panneau&nbsp;:&nbsp;PanneauAffichage&nbsp;|&nbsp;None<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Panneau&nbsp;d'information&nbsp;(optionnel).<br>
+barriereFermee&nbsp;:&nbsp;bool<br>
+&nbsp;&nbsp;&nbsp;&nbsp;État&nbsp;de&nbsp;la&nbsp;barrière.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Acces-__init__"><strong>__init__</strong></a>(self, idAcces, parking, camera=None, borne=None, panneau=None)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Acces-admettreEntree"><strong>admettreEntree</strong></a>(self, client, voiture, dateArrivee=None)</dt><dd><span class="code">Entrée&nbsp;d'un&nbsp;véhicule&nbsp;:<br>
+-&nbsp;caméra&nbsp;lit&nbsp;la&nbsp;plaque&nbsp;(si&nbsp;présente)<br>
+-&nbsp;parking&nbsp;gare&nbsp;la&nbsp;voiture&nbsp;(création&nbsp;Placement)<br>
+-&nbsp;borne&nbsp;délivre&nbsp;un&nbsp;ticket&nbsp;(si&nbsp;présente)<br>
+-&nbsp;panneau&nbsp;affiche&nbsp;les&nbsp;places&nbsp;libres&nbsp;(si&nbsp;présent)<br>
+-&nbsp;barrière&nbsp;s'ouvre&nbsp;puis&nbsp;se&nbsp;referme</span></dd></dl>
+
+<dl><dt><a name="Acces-enregistrerSortie"><strong>enregistrerSortie</strong></a>(self, numeroPlace, client, dateSortie=None)</dt><dd><span class="code">Sortie&nbsp;d'un&nbsp;véhicule&nbsp;:<br>
+-&nbsp;parking&nbsp;libère&nbsp;la&nbsp;place&nbsp;(clôture&nbsp;Placement)<br>
+-&nbsp;calcul&nbsp;du&nbsp;montant<br>
+-&nbsp;paiement&nbsp;via&nbsp;borne&nbsp;(si&nbsp;présente)<br>
+-&nbsp;barrière&nbsp;s'ouvre&nbsp;puis&nbsp;se&nbsp;referme</span></dd></dl>
+
+<dl><dt><a name="Acces-fermerBarriere"><strong>fermerBarriere</strong></a>(self)</dt></dl>
+
+<dl><dt><a name="Acces-ouvrirBarriere"><strong>ouvrirBarriere</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>
