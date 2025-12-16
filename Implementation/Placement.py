@@ -6,92 +6,107 @@ if TYPE_CHECKING:
 
 class Placement:
     """
-    Représente l’occupation d’une place par une voiture dans le parking.
+    Cette classe représente l’occupation d’une place par une voiture dans
+    le parking DreamPark. Un placement associe trois éléments :
+    - une voiture,
+    - une place,
+    - une période durant laquelle la voiture est garée.
 
-    Un placement associe une voiture, une place et une période (date d’entrée,
-    éventuellement date de sortie). Il permet de suivre si la voiture est encore
-    garée ou si le placement est terminé.
-
-    Attributs
-    ---------
-    voiture : Voiture
-        La voiture concernée par le placement.
-    place : Place
-        La place de parking attribuée à la voiture.
-    dateDebut : datetime | str
-        Date et heure de début du placement (arrivée dans le parking).
-    dateFin : datetime | str | None
-        Date et heure de fin du placement (départ du parking), éventuellement None.
-    estEnCours : bool
-        Indique si le placement est toujours actif.
+    Un placement permet donc de suivre :
+    - si la voiture est encore dans le parking,
+    - la durée d’occupation,
+    - la relation entre une voiture et sa place.
     """
 
     def __init__(self, voiture, place, dateDebut):
         """
-        Initialise un placement de véhicule dans une place du parking.
+        Constructeur de la classe Placement.
 
-        Parameters
-        ----------
-        voiture : Voiture
-            La voiture à garer.
-        place : Place
-            La place assignée à cette voiture.
-        dateDebut :
-            Date du début du placement (arrivée dans le parking).
+        Cette méthode initialise un placement en enregistrant :
+        - la voiture concernée,
+        - la place occupée,
+        - la date et l’heure d’entrée dans le parking.
+
+        Le placement est initialement actif, ce qui signifie que la voiture
+        est encore stationnée dans le parking. La date de fin n’est pas encore
+        définie à ce stade.
         """
-        self.voiture = voiture
-        self.place = place
-        self.dateDebut = dateDebut
-        self.dateFin = None
-        self.estEnCours = True
+        pass
 
     # ----- Getters -----
 
     def getVoiture(self):
-        """Retourne la voiture associée à ce placement."""
-        return self.voiture
-    
+        """
+        Retourne la voiture associée au placement.
+
+        Cette méthode est utile pour connaître quel véhicule est garé
+        sur une place donnée, par exemple pour la désoccupation ou la facturation.
+        """
+        pass
+
     def getPlace(self):
-        """Retourne la place occupée par la voiture."""
-        return self.place
-    
+        """
+        Retourne la place où la voiture est garée.
+
+        Cela permet de récupérer les informations de localisation ou les
+        dimensions de la place si nécessaire.
+        """
+        pass
+
     def getDateDebut(self):
-        """Retourne la date de début du placement."""
-        return self.dateDebut
-    
+        """
+        Retourne la date et l’heure du début du placement.
+
+        Cette information permet notamment de calculer la durée totale
+        de stationnement pour une facturation ultérieure.
+        """
+        pass
+
     def getDateFin(self):
-        """Retourne la date de fin du placement (ou None si en cours)."""
-        return self.dateFin
-    
+        """
+        Retourne la date et l’heure de fin du placement.
+
+        Si la méthode renvoie None, cela signifie que la voiture
+        est encore garée et que le placement n’est pas terminé.
+        """
+        pass
+
     def getEstEnCours(self):
-        """Indique si le placement est encore actif."""
-        return self.estEnCours
-    
+        """
+        Indique si le placement est toujours actif.
+
+        Un placement actif correspond à une voiture encore présente
+        dans le parking. La valeur devient False lors du départ du véhicule.
+        """
+        pass
+
     # ----- Méthodes -----
 
     def partirPlace(self, dF):
         """
-        Termine le placement en enregistrant la date de sortie.
+        Termine le placement en ajoutant une date de sortie.
 
-        Parameters
-        ----------
-        dF :
-            Date de fin du placement (départ du parking).
+        Cette méthode met à jour :
+        - la date de fin d’occupation,
+        - le statut du placement (désormais terminé).
 
-        Notes
-        -----
-        Cette méthode met à jour l’état du placement et indique que la voiture
-        a quitté sa place. Le composant Parking pourra ensuite réactiver la place.
+        Elle ne libère pas directement la place : cette responsabilité
+        est généralement assurée par la classe Parking, qui coordonne
+        l’ensemble des opérations.
         """
-        self.dateFin = dF
-        self.estEnCours = False
+        pass
 
     def __repr__(self):
-        """Représentation textuelle du placement (utile pour le débogage)."""
-        return (
-            f"<Placement voiture={self.voiture}, "
-            f"place={self.place}, "
-            f"debut={self.dateDebut}, "
-            f"fin={self.dateFin}, "
-            f"enCours={self.estEnCours}>"
-        )
+        """
+        Fournit une représentation textuelle du placement.
+
+        Cette représentation inclut :
+        - la voiture concernée,
+        - la place occupée,
+        - les dates d’entrée et sortie,
+        - l’état (en cours ou terminé).
+
+        Elle est principalement utilisée pour le débogage ou le suivi
+        interne de l’état du parking.
+        """
+        pass

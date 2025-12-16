@@ -3,169 +3,190 @@ from Placement import Placement
 
 class Parking:
     """
-    Gère les places et les placements (occupation) du parking DreamPark.
 
-    Attributs
-    ---------
-    nom : str
-        Nom du parking.
-    tarifHoraire : float
-        Tarif horaire de base (€/h).
-    places : dict[int, Place]
-        Places indexées par leur numéro.
-    placementsActifs : dict[int, Placement]
-        Placements en cours indexés par numéro de place.
+    Cette classe représente le gestionnaire principal du parking DreamPark.
+    Elle permet de gérer :
+    - les places disponibles,
+    - les placements actifs,
+    - la recherche de places compatibles,
+    - l’entrée et la sortie des véhicules,
+    - ainsi que le calcul des montants facturés.
+
+    Le parking centralise la logique métier liée à l’occupation physique
+    des places et à la gestion opérationnelle des véhicules.
+
     """
 
     def __init__(self, nom, tarifHoraire):
         """
-        Initialise un parking.
 
-        Parameters
-        ----------
-        nom : str
-            Nom du parking.
-        tarifHoraire : float
-            Prix horaire.
+        Constructeur du parking.
+
+        Cette méthode initialise le parking en définissant :
+        - son nom,
+        - son tarif horaire de base,
+        - la collection des places existantes,
+        - la collection des placements actifs.
+
+        Elle sert donc à préparer la structure permettant de gérer
+        toutes les opérations ultérieures liées aux véhicules et aux places.
         """
-        self.nom = nom
-        self.tarifHoraire = tarifHoraire
-        self.places = {}            # numero -> Place
-        self.placementsActifs = {}  # numero -> Placement
+        pass
+
 
     # ----- Getters -----
 
     def getNom(self):
-        """Retourne le nom du parking."""
-        return self.nom
+
+        """
+        Retourne le nom du parking.
+
+        Cette méthode permet d’identifier le parking, notamment
+        dans les affichages ou rapports.
+        """
+        pass
 
     def getTarifHoraire(self):
-        """Retourne le tarif horaire de base."""
-        return self.tarifHoraire
+        """
+        Retourne le tarif horaire appliqué par le parking.
+
+        Cette information est utilisée lors du calcul du coût
+        d’un placement (stationnement).
+        """
+        pass
 
     def getPlaces(self):
-        """Retourne toutes les places (dict[numero -> Place])."""
-        return self.places
+        """
+        Retourne l’ensemble des places du parking.
+
+        Le résultat est fourni sous forme de dictionnaire indexé par
+        numéro de place, ce qui permet un accès direct à chaque emplacement.
+        """
+        pass
 
     def getPlacementsActifs(self):
-        """Retourne les placements actifs (dict[numero -> Placement])."""
-        return self.placementsActifs
+        """
+        Retourne les placements actuellement en cours.
+
+        Ce dictionnaire associe chaque numéro de place à son
+        placement actif, permettant de suivre les voitures garées.
+        """
+        pass
+
 
     # ----- Gestion des places -----
 
     def ajouterPlace(self, place):
         """
-        Ajoute une place au parking.
+        Ajoute une nouvelle place au parking.
 
-        Parameters
-        ----------
-        place : Place
+        Cette méthode permet d’enregistrer une place dans le système.
+        Chaque place est indexée par son numéro, ce qui facilite son accès
+        lors des opérations de recherche ou d’occupation.
         """
-        self.places[place.getNumero()] = place
+        pass
 
     def getPlace(self, numeroPlace):
-        """Retourne la place correspondant au numéro."""
-        return self.places.get(numeroPlace)
+        """
+        Retourne une place à partir de son numéro.
+
+        Elle permet de récupérer rapidement une place spécifique
+        pour vérifier son état ou la manipuler.
+        """
+        pass
 
     def placesDisponibles(self):
-        """Liste des places libres (objets Place)."""
-        libres = []
-        for p in self.places.values():
-            if p.getEstLibre():
-                libres.append(p)
-        return libres
+        """
+        Retourne la liste des places actuellement libres.
+
+        Cette méthode inspecte toutes les places et collecte celles
+        qui ne sont pas occupées, ce qui permet ensuite de chercher
+        une place compatible pour une voiture.
+        """
+        pass
 
     def compterPlacesDisponibles(self):
-        """Nombre de places libres."""
-        return len(self.placesDisponibles())
+        """
+        Retourne le nombre de places libres.
+
+        Utile pour les affichages, statistiques ou pour déterminer
+        la capacité restante du parking.
+        """
+        pass
 
     def _compatible(self, place, voiture):
         """
-        Vérifie simplement la compatibilité dimensionnelle.
-        (Suppose que voiture.longueur et voiture.hauteur existent)
+        Vérifie la compatibilité dimensionnelle entre une place et une voiture.
+
+        Cette méthode compare la hauteur et la longueur de la voiture aux
+        dimensions maximales de la place. Elle constitue une vérification
+        technique interne assurant que le véhicule peut être stationné en sécurité.
         """
-        return (
-            voiture.longueur <= place.getLongueur() and
-            voiture.hauteur  <= place.getHauteur()
-        )
+        pass
 
     def trouverPlaceLibreCompatible(self, voiture):
         """
-        Retourne la première place libre compatible avec la voiture.
+        Recherche une place libre compatible avec les dimensions du véhicule.
+
+        Cette méthode parcourt les places libres et retourne la première place
+        dont les dimensions permettent d'accueillir la voiture. Elle sert de
+        précondition à l’opération de stationnement.
         """
-        for p in self.placesDisponibles():
-            if self._compatible(p, voiture):
-                return p
-        return None
+        pass
+
 
     # ----- Gestion des placements -----
 
     def garerVoiture(self, voiture, dateArrivee=None):
         """
-        Crée un placement pour la voiture sur une place libre compatible
-        et marque la place comme occupée.
+        Gère l'entrée d'une voiture dans le parking.
 
-        Returns
-        -------
-        Placement | None
+        Cette méthode :
+        - recherche une place compatible,
+        - crée un placement liant voiture et place,
+        - marque la place comme occupée,
+        - enregistre le placement comme actif.
+
+        Elle formalise ainsi l’opération de stationnement d’un véhicule.
         """
-        place = self.trouverPlaceLibreCompatible(voiture)
-        if place is None:
-            print("Aucune place disponible ou compatible")
-            return None
-
-        d = dateArrivee if dateArrivee is not None else datetime.now()
-        placement = Placement(voiture, place, d)
-
-        ok = place.addPlacement(placement)  # met la place à occupée
-        if not ok:
-            return None
-
-        self.placementsActifs[place.getNumero()] = placement
-        return placement
+        pass
 
     def libererPlace(self, numeroPlace, dateSortie=None):
         """
-        Clôture le placement actif d'une place et la rend libre.
+        Libère une place en mettant fin au placement actif.
 
-        Returns
-        -------
-        Placement | None
-            Le placement clôturé, ou None si aucune occupation.
+        Cette méthode :
+        - récupère le placement associé à la place,
+        - enregistre la date de fin du stationnement,
+        - remet la place en état libre,
+        - supprime le placement de la liste des actifs.
+
+        Elle modélise donc la sortie physique d’un véhicule du parking.
         """
-        placement = self.placementsActifs.get(numeroPlace)
-        if placement is None:
-            print("Aucun placement actif sur cette place")
-            return None
-
-        d = dateSortie if dateSortie is not None else datetime.now()
-        placement.partirPlace(d)  # met estEnCours=False + dateFin
-
-        place = placement.getPlace()
-        place.liberer()  # remet estLibre=True + placement=None
-
-        del self.placementsActifs[numeroPlace]
-        return placement
+        pass
 
     # ----- Calcul tarif (simple) -----
 
     def calculerMontant(self, placement):
         """
-        Montant = durée (heures) × tarifHoraire.
-        """
-        debut = placement.getDateDebut()
-        fin = placement.getDateFin()
-        if fin is None:
-            fin = datetime.now()
+        Calcule le montant dû pour un placement.
 
-        duree_heures = (fin - debut).total_seconds() / 3600.0
-        if duree_heures < 0:
-            duree_heures = 0.0
-        montant = duree_heures * float(self.tarifHoraire)
-        return round(montant, 2)
+        Le calcul se base sur :
+        - la durée totale du stationnement en heures,
+        - le tarif horaire du parking.
+
+        Cette méthode permet d'obtenir une estimation simple et directe
+        du coût du service rendu.
+        """
+        pass
 
     def __repr__(self):
-        return (
-            f"<Parking nom={self.nom}, tarifHoraire={self.tarifHoraire}, "
-            f"nbPlaces={len(self.places)}, actifs={len(self.placementsActifs)}>"
-        )
+        """
+        Fournit une représentation textuelle du parking.
+
+        Elle affiche le nom du parking, son tarif horaire,
+        le nombre total de places, et le nombre de placements actifs.
+        Utile pour le débogage et les affichages internes.
+        """
+        pass
+

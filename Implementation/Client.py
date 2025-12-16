@@ -1,81 +1,95 @@
 from .Voiture import Voiture
 
-
 class Client:
     """
-    Représente un client du parking DreamPark.
-
-    Un client peut posséder plusieurs véhicules, souscrire différents types
-    d’abonnements et accéder à divers services selon son statut (abonné standard
-    ou PREMIUM). Le client est également associé à un historique d’utilisation
-    des services.
-
-    Attributs
-    ---------
-    nom : str
-        Nom du client.
-    adresse : str
-        Adresse postale du client.
-    estAbonne : bool
-        Indique si le client possède un abonnement actif.
-    estSuperAbonne : bool
-        Indique si le client bénéficie d’un abonnement PREMIUM.
-    nbFrequentation : int
-        Nombre total d’utilisations des services du parking.
-    voitures : list[Voiture]
-        Liste des véhicules appartenant au client.
-    abonnement : Abonnement | None
-        Abonnement actuellement associé au client (None si non abonné).
+    Cette classe représente un client utilisant les services du parking DreamPark.
+    Un client peut posséder plusieurs véhicules, souscrire un abonnement standard
+    ou PREMIUM, et bénéficier de différents services selon son statut.
+    Elle centralise les informations personnelles et les données d'activité du client.
     """
 
     def __init__(self, nom, adresse):
         """
-        Initialise un nouveau client du parking.
+        Constructeur du client.
 
-        Parameters
-        ----------
-        nom : str
-            Nom du client.
-        adresse : str
-            Adresse du client.
+        Cette méthode initialise un nouveau client en enregistrant son nom,
+        son adresse et en initialisant :
+        - son statut d'abonné (non abonné au départ),
+        - son statut PREMIUM (non premium au départ),
+        - son compteur de fréquentation,
+        - la liste de ses véhicules,
+        - son abonnement éventuel (aucun à la création).
+
+        Le constructeur sert donc à définir l'identité et l’état initial
+        d’un client dans le système.
         """
-        self.nom = nom
-        self.adresse = adresse
-        self.estAbonne = False
-        self.estSuperAbonne = False
-        self.nbFrequentation = 0
-        self.voitures = []
-        self.abonnement = None
+        pass
 
     # ----- Getters -----
 
     def getNom(self):
-        """Retourne le nom du client."""
-        return self.nom
+        """
+        Retourne le nom du client.
+
+        Permet d'accéder à l'information d'identité du client,
+        utilisée dans plusieurs interactions du système (contrats, affichages...).
+        """
+        pass
 
     def getAdresse(self):
-        """Retourne l’adresse du client."""
-        return self.adresse
+        """
+        Retourne l'adresse du client.
+
+        Cette méthode permet de consulter l’adresse enregistrée
+        pour l’envoi de documents, livraisons ou communications liées au parking.
+        """
+        pass
 
     def getEstAbonne(self):
-        """Indique si le client possède un abonnement actif."""
-        return self.estAbonne
+        """
+        Indique si le client possède un abonnement actif.
+
+        Cette information permet de déterminer si le client bénéficie
+        de tarifs ou services réservés aux abonnés.
+        """
+        pass
 
     def getEstSuperAbonne(self):
-        """Indique si le client possède un abonnement PREMIUM."""
-        return self.estSuperAbonne
+        """
+        Indique si le client possède un abonnement PREMIUM.
+
+        Le statut PREMIUM donne accès à des services supplémentaires
+        (maintenance, livraison, entretien...).
+        """
+        pass
 
     def getNbFrequentation(self):
-        """Retourne le nombre d’utilisations des services par le client."""
-        return self.nbFrequentation
+        """
+        Retourne le nombre total d'utilisations des services du parking.
+
+        Ce compteur peut être utilisé pour des statistiques ou pour appliquer
+        des avantages basés sur la fidélité.
+        """
+        pass
 
     def getVoitures(self):
-        """Retourne la liste des voitures appartenant au client."""
-        return self.voitures
+        """
+        Retourne la liste des voitures appartenant au client.
+
+        Permet de consulter l’ensemble des véhicules enregistrés
+        et éligibles aux services du parking.
+        """
+        pass
 
     def getAbonnement(self):
-        """Retourne l’abonnement actif du client (ou None s’il n’est pas abonné)."""
-        return self.abonnement
+        """
+        Retourne l'abonnement actuellement associé au client.
+
+        Cette méthode permet de savoir si le client est abonné
+        et à quel type d’offre il a souscrit. Elle retourne None
+        si aucun abonnement n’est actif.
+        """
+        pass
 
     # ----- Setters -----
 
@@ -83,23 +97,19 @@ class Client:
         """
         Modifie le nom du client.
 
-        Parameters
-        ----------
-        nouvN : str
-            Nouveau nom du client.
+        Cette méthode permet de mettre à jour les informations personnelles
+        du client en cas de changement d’état civil ou correction.
         """
-        self.nom = nouvN
+        pass
 
     def setAdresse(self, nouvA):
         """
         Modifie l’adresse du client.
 
-        Parameters
-        ----------
-        nouvA : str
-            Nouvelle adresse du client.
+        Permet de tenir à jour les informations nécessaires
+        pour les services tels que la livraison de véhicule.
         """
-        self.adresse = nouvA
+        pass
 
     # ----- Méthodes fonctionnelles -----
 
@@ -107,144 +117,97 @@ class Client:
         """
         Associe un abonnement au client.
 
-        Met à jour le statut d’abonné et, le cas échéant, celui de PREMIUM
-        selon le type d’abonnement fourni.
+        Cette méthode met à jour le statut du client :
+        - il devient abonné,
+        - il devient éventuellement PREMIUM selon l’abonnement fourni.
 
-        Parameters
-        ----------
-        ab : Abonnement
-            L’abonnement à attribuer au client.
+        Elle permet ainsi d'activer de nouveaux droits pour le client.
         """
-        self.abonnement = ab
-        self.estAbonne = True
-
-        if ab.getType() == "PREMIUM":
-            self.estSuperAbonne = True
+        pass
 
     def seDesabonner(self):
         """
         Résilie l’abonnement du client.
 
-        Réinitialise les statuts d’abonné et de PREMIUM. Si un abonnement
-        était actif, sa méthode interne de résiliation est appelée.
-        """
-        if self.abonnement:
-            self.abonnement.resilier()
+        Cette méthode :
+        - désactive son abonnement,
+        - réinitialise les statuts d’abonné et de PREMIUM,
+        - et appelle la résiliation interne de l’abonnement si celui-ci existe.
 
-        self.estAbonne = False
-        self.estSuperAbonne = False
-        self.abonnement = None
+        Elle sert à formaliser la fin des avantages liés à la souscription.
+        """
+        pass
 
     def nouvelleVoiture(self, imma, hautV, longV):
         """
-        Ajoute une nouvelle voiture à la liste du client.
+        Ajoute une nouvelle voiture au client.
 
-        Parameters
-        ----------
-        imma : str
-            Immatriculation de la voiture.
-        hautV : float
-            Hauteur du véhicule.
-        longV : float
-            Longueur du véhicule.
+        Cette méthode crée un objet Voiture avec les caractéristiques fournies,
+        puis l'ajoute à la liste des véhicules du client.
 
-        Returns
-        -------
-        Voiture
-            La voiture nouvellement créée.
+        Elle permet donc d’associer des véhicules supplémentaires au client
+        pour les services du parking.
         """
-        voiture = Voiture(imma, hautV, longV)
-        self.voitures.append(voiture)
-        return voiture
+        pass
 
     def demanderMaintenance(self, immatriculation):
         """
         Demande un service de maintenance pour un véhicule.
 
-        Ce service est réservé uniquement aux clients PREMIUM.
-
-        Parameters
-        ----------
-        immatriculation : str
-            Immatriculation du véhicule concerné.
-
-        Returns
-        -------
-        bool
-            True si la demande est acceptée (client PREMIUM),
-            False sinon.
+        Seuls les clients PREMIUM peuvent accéder à ce service.
+        Cette méthode vérifie donc le statut du client avant d’autoriser
+        la demande. Elle retourne True si la demande peut être effectuée,
+        False sinon.
         """
-        if self.estSuperAbonne:
-            print(f"Maintenance demandée pour {immatriculation}")
-            return True
-
-        print("Service réservé aux abonnés PREMIUM")
-        return False
+        pass
 
     def demanderLivraison(self, immatriculation, dateLiv, heure, adresseLiv):
         """
         Demande un service de livraison de véhicule.
 
-        Service réservé aux clients PREMIUM.
+        Ce service premium nécessite :
+        - une immatriculation,
+        - une date,
+        - une heure de livraison,
+        - une adresse de destination.
 
-        Parameters
-        ----------
-        immatriculation : str
-            Immatriculation du véhicule.
-        dateLiv : str
-            Date souhaitée pour la livraison.
-        heure : str
-            Heure souhaitée pour la livraison.
-        adresseLiv : str
-            Adresse de destination.
-
-        Returns
-        -------
-        bool
-            True si la demande est acceptée (client PREMIUM),
-            False sinon.
+        La méthode vérifie si le client possède un statut PREMIUM
+        avant d’accepter la demande.
         """
-        if self.estSuperAbonne:
-            print(f"Livraison programmée pour {immatriculation}")
-            return True
-
-        print("Service réservé aux abonnés PREMIUM")
-        return False
+        pass
 
     def demanderEntretien(self, immatriculation):
         """
         Demande un service d’entretien pour un véhicule.
 
-        Alias de la méthode demanderMaintenance.
-        Service réservé aux abonnés PREMIUM.
+        Cette méthode est un alias de demanderMaintenance.
+        Elle est réservée aux clients PREMIUM.
 
-        Parameters
-        ----------
-        immatriculation : str
-            Immatriculation du véhicule concerné.
-
-        Returns
-        -------
-        bool
-            True si la demande est acceptée,
-            False sinon.
+        Sert à simplifier l’interface utilisateur en regroupant
+        l’entretien et la maintenance dans une logique commune.
         """
-        return self.demanderMaintenance(immatriculation)
+        pass
 
     def incrementerFrequentation(self):
         """
-        Incrémente le compteur de fréquentation du client.
+        Incrémente le compteur de fréquentation.
 
-        Appelée à chaque utilisation des services du parking.
+        Cette méthode est appelée à chaque fois que le client utilise
+        un service du parking. Elle permet de suivre les habitudes
+        et la fidélité du client.
         """
-        self.nbFrequentation += 1
+        pass
 
     def __repr__(self):
-        """Représentation textuelle détaillée du client (utile au débogage)."""
-        return (
-            f"<Client nom={self.nom}, "
-            f"adresse={self.adresse}, "
-            f"abonne={self.estAbonne}, "
-            f"premium={self.estSuperAbonne}, "
-            f"voitures={len(self.voitures)}>"
-        )
+        """
+        Représentation textuelle détaillée du client.
+
+        Utilisée principalement pour le débogage et l’affichage interne,
+        elle fournit un aperçu rapide :
+        - du nom,
+        - de l’adresse,
+        - du statut d’abonnement,
+        - du statut premium,
+        - du nombre de véhicules enregistrés.
+        """
+        pass

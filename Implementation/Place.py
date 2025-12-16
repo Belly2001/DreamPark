@@ -5,112 +5,115 @@ if TYPE_CHECKING:
 
 class Place:
     """
-    Représente une place de stationnement dans le parking DreamPark.
-
-    Une place possède des dimensions physiques (hauteur, longueur) ainsi qu’un
-    numéro d’identification et un niveau. Elle peut être libre ou occupée par un
-    placement actif (association voiture-place).
-
-    Attributs
-    ---------
-    numero : int
-        Numéro unique identifiant la place.
-    niveau : int
-        Niveau du parking où se situe la place.
-    longueur : float
-        Longueur maximale acceptée pour un véhicule.
-    hauteur : float
-        Hauteur maximale acceptée pour un véhicule.
-    estLibre : bool
-        Indique si la place est disponible.
-    placement : Placement | None
-        Le placement actuellement associé à cette place (None si libre).
+    Cette classe représente une place de stationnement dans le parking DreamPark.
+    Chaque place est caractérisée par un numéro unique, un niveau (étage), des
+    dimensions maximales (hauteur et longueur), et un état (libre ou occupée).
+    Elle peut être associée à un placement lorsqu’une voiture occupe la place.
     """
 
     def __init__(self, numero, niveau, longueur, hauteur):
         """
-        Initialise une nouvelle place dans le parking.
+        Constructeur de la place.
 
-        Parameters
-        ----------
-        numero : int
-            Numéro unique de la place.
-        niveau : int
-            Niveau où se trouve la place.
-        longueur : float
-            Longueur maximale du véhicule accepté.
-        hauteur : float
-            Hauteur maximale du véhicule accepté.
+        Cette méthode initialise une place en définissant :
+        - son numéro unique,
+        - son niveau dans le parking,
+        - les dimensions maximales que peut accepter un véhicule,
+        - son état initial (libre),
+        - l’absence de placement associé.
+
+        Elle sert à configurer les caractéristiques statiques de la place
+        et à la rendre prête à être occupée.
         """
-        self.numero = numero
-        self.niveau = niveau
-        self.longueur = longueur
-        self.hauteur = hauteur
-        self.estLibre = True
-        self.placement = None
+        pass
 
     # ----- Getters -----
 
     def getNumero(self):
-        """Retourne le numéro de la place."""
-        return self.numero
+        """
+        Retourne le numéro de la place.
+
+        Cette information est essentielle pour identifier une place de manière
+        unique dans le parking et pour y accéder lors des opérations.
+        """
+        pass
 
     def getNiveau(self):
-        """Retourne le niveau du parking où se situe la place."""
-        return self.niveau
+        """
+        Retourne le niveau où se situe la place.
+
+        Le niveau permet de répartir les places sur plusieurs étages et facilite
+        leur organisation et leur affichage.
+        """
+        pass
 
     def getLongueur(self):
-        """Retourne la longueur maximale autorisée pour cette place."""
-        return self.longueur
+        """
+        Retourne la longueur maximale acceptée pour cette place.
+
+        Cette valeur est utilisée pour vérifier si un véhicule peut être garé
+        en fonction de ses dimensions.
+        """
+        pass
 
     def getHauteur(self):
-        """Retourne la hauteur maximale autorisée pour cette place."""
-        return self.hauteur
+        """
+        Retourne la hauteur maximale autorisée pour cette place.
+
+        Comme pour la longueur, ce paramètre permet de s’assurer que le véhicule
+        peut être stationné sans contrainte physique.
+        """
+        pass
 
     def getEstlibre(self):
-        """Indique si la place est actuellement libre."""
-        return self.estLibre
+        """
+        Indique si la place est actuellement libre.
+
+        Cette méthode permet de déterminer si un véhicule peut être garé
+        sur cette place ou non.
+        """
+        pass
 
     def getPlacement(self):
-        """Retourne le placement associé à cette place (ou None si elle est libre)."""
-        return self.placement
+        """
+        Retourne le placement associé à la place.
+
+        Si la place est libre, cette méthode retourne None.
+        Si elle est occupée, elle renvoie le placement associé,
+        ce qui permet de connaître la voiture stationnée.
+        """
+        pass
 
     # ----- Méthodes -----
 
     def addPlacement(self, p):
         """
-        Associe un placement à cette place.
+        Associe un placement à la place.
 
-        Parameters
-        ----------
-        p : Placement
-            Le placement à enregistrer sur cette place.
+        Cette méthode permet de marquer la place comme occupée en lui assignant
+        un objet Placement. Elle vérifie uniquement que la place est libre avant
+        l’affectation.
 
-        Returns
-        -------
-        bool
-            True si le placement a été ajouté,
-            False si la place est déjà occupée.
+        Le rôle principal de cette méthode est :
+        - d’enregistrer qu’une voiture occupe la place,
+        - de mettre à jour l’état de disponibilité.
 
-        Notes
-        -----
-        Cette méthode ne fait qu’affecter le placement. La logique de vérification
-        (dimensions du véhicule, compatibilité…) peut être gérée par un composant
-        supérieur (ex : gestionnaire Parking).
+        La validité du placement (compatibilité dimensionnelle, choix de place)
+        est gérée par le composant supérieur, généralement la classe Parking.
         """
-        if not self.estLibre:
-            print("Erreur : la place est déjà occupée")
-            return False
-
-        self.placement = p
-        self.estLibre = False
-        return True
+        pass
 
     def __repr__(self):
-        """Représentation textuelle simplifiée de la place (utile au débogage)."""
-        statut = "libre" if self.estLibre else "occupée"
-        return (
-            f"<Place numero={self.numero}, niveau={self.niveau}, "
-            f"longueur={self.longueur}, hauteur={self.hauteur}, "
-            f"statut={statut}>"
-        )
+        """
+        Retourne une représentation textuelle simplifiée de la place.
+
+        Cette méthode est utile pour le débogage ou l’affichage technique.
+        Elle affiche :
+        - le numéro,
+        - le niveau,
+        - les dimensions maximales,
+        - l’état (libre ou occupée).
+
+        Cela permet de vérifier rapidement l’état interne d’une place.
+        """
+        pass
