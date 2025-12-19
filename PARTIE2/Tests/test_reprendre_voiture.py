@@ -1,11 +1,11 @@
 import unittest
 from datetime import datetime, timedelta
 
-from implementation.parking import Parking
-from implementation.place import Place
-from implementation.voiture import Voiture
-from implementation.ticket import Ticket
-from use_cases.reprendre_voiture import reprendre_voiture
+from Models.Parking import Parking
+from Models.Place import Place
+from Models.Voiture import Voiture
+from Models.Ticket import Ticket
+from Use_Cases.Reprendre_Voiture import reprendre_voiture
 
 
 class TestReprendreVoiture(unittest.TestCase):
