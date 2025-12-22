@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module Camera</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">Camera</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cuser%5Cpython_projet%5Cimplementation%5Ccamera.py">c:\users\user\python_projet\implementation\camera.py</a></td></tr></table>
+    <p></p>
+<p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="Camera.html#Camera">Camera</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Camera">class <strong>Camera</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Camera">Camera</a>(idCamera,&nbsp;zone=None)<br>
+&nbsp;<br>
+Caméra&nbsp;installée&nbsp;à&nbsp;un&nbsp;accès&nbsp;du&nbsp;parking.<br>
+&nbsp;<br>
+Attributs<br>
+---------<br>
+idCamera&nbsp;:&nbsp;str<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Identifiant&nbsp;de&nbsp;la&nbsp;caméra.<br>
+zone&nbsp;:&nbsp;str&nbsp;|&nbsp;None<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Zone&nbsp;surveillée&nbsp;(ex.&nbsp;"ACCES_NORD"),&nbsp;optionnelle.<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Camera-__init__"><strong>__init__</strong></a>(self, idCamera, zone=None)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Camera-__repr__"><strong>__repr__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;repr(self).</span></dd></dl>
+
+<dl><dt><a name="Camera-capturerMesuresVehicule"><strong>capturerMesuresVehicule</strong></a>(self, voiture)</dt><dd><span class="code">Retourne&nbsp;des&nbsp;mesures&nbsp;simples&nbsp;du&nbsp;véhicule.<br>
+&nbsp;<br>
+Retour<br>
+------<br>
+dict&nbsp;:&nbsp;{'hauteur':&nbsp;float,&nbsp;'longueur':&nbsp;float}<br>
+Supposé&nbsp;:&nbsp;voiture.hauteur&nbsp;et&nbsp;voiture.longueur&nbsp;existent.</span></dd></dl>
+
+<dl><dt><a name="Camera-capturerPlaque"><strong>capturerPlaque</strong></a>(self, voiture)</dt><dd><span class="code">Retourne&nbsp;la&nbsp;plaque&nbsp;d'immatriculation&nbsp;lue&nbsp;sur&nbsp;la&nbsp;voiture.<br>
+Supposé&nbsp;:&nbsp;voiture.immatriculation&nbsp;existe.</span></dd></dl>
+
+<dl><dt><a name="Camera-getIdCamera"><strong>getIdCamera</strong></a>(self)</dt><dd><span class="code">Retourne&nbsp;l'identifiant&nbsp;de&nbsp;la&nbsp;caméra.</span></dd></dl>
+
+<dl><dt><a name="Camera-getZone"><strong>getZone</strong></a>(self)</dt><dd><span class="code">Retourne&nbsp;la&nbsp;zone&nbsp;surveillée&nbsp;(ou&nbsp;None).</span></dd></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table>
+</body></html>
