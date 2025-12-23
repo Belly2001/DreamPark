@@ -1,51 +1,56 @@
+# PanneauAffichage.py
 class PanneauAffichage:
     """
-    Panneau d'information du parking.
+    Cette classe représente un panneau d’information du parking.
 
-    Attributs
-    ---------
-    idPanneau : str
-        Identifiant du panneau.
-    nom : str | None
-        Nom lisible (optionnel).
+    Rôle fonctionnel :
+    - afficher le nombre de places disponibles,
+    - afficher les tarifs,
+    - afficher des messages au client.
     """
 
     def __init__(self, idPanneau, nom=None):
-        self.idPanneau = idPanneau
-        self.nom = nom
-
-    # ----- Getters -----
+        """Initialise un panneau avec un identifiant et un nom optionnel."""
+        pass
 
     def getIdPanneau(self):
-        """Retourne l'identifiant du panneau."""
-        return self.idPanneau
+        """Retourne l’identifiant du panneau."""
+        pass
 
     def getNom(self):
         """Retourne le nom du panneau (ou None)."""
-        return self.nom
-
-    # ----- Méthodes -----
+        pass
 
     def afficherPlacesDisponibles(self, parking):
         """
-        Construit un message indiquant le nombre de places libres.
+        Affiche le nombre de places libres à partir des informations du parking.
 
-        Supposé : parking.compterPlacesDisponibles() existe.
+        Retour
+        ------
+        str : message d’affichage.
         """
-        nb = parking.compterPlacesDisponibles()
-        return f"Places disponibles : {nb}"
+        pass
 
     def afficherTarifs(self, parking):
         """
-        Construit un message indiquant le tarif horaire.
+        Affiche les tarifs en vigueur du parking.
 
-        Supposé : parking.getTarifHoraire() existe.
+        Retour
+        ------
+        str : message d’affichage.
         """
-        return f"Tarif horaire : {parking.getTarifHoraire():.2f} €/h"
+        pass
 
     def afficherMessage(self, message):
-        """Retourne un message formaté comme s'il était affiché."""
-        return f"[PANNEAU {self.idPanneau}] {message}"
+        """
+        Affiche un message libre.
+
+        Retour
+        ------
+        str : message formaté.
+        """
+        pass
 
     def __repr__(self):
-        return f"<PanneauAffichage id={self.idPanneau}, nom={self.nom}>"
+        """Représentation textuelle du panneau."""
+        pass

@@ -1,71 +1,46 @@
-"""
-Module service
-Définit la classe Service, utilisée pour représenter un service
-(réparation, entretien, livraison, etc.) associé à une voiture.
-"""
+# Service.py
 class Service:
     """
-    Représente un service effectué pour un véhicule.
+    Cette classe représente un service associé à un véhicule.
 
-    Attributs
-    ---------
-    date_demande : str | date
-        Date à laquelle le service a été demandé.
-    date_service : str | date | None
-        Date prévue ou réalisée du service.
-    rapport : str | None
-        Rapport ou commentaire sur le service (compte-rendu, observations...).
+    Exemples :
+    - entretien,
+    - maintenance,
+    - livraison.
 
-   
+    Rôle fonctionnel :
+    - mémoriser les informations minimales d’un service demandé/réalisé :
+      date de demande, date de réalisation (optionnelle), rapport.
     """
 
-    def __init__(self, date_demande, date_service, rapport):
-        """
-        Initialise un nouveau service.
-
-        Parameters
-        ----------
-        date_demande :
-            Date de la demande de service.
-        date_service :
-            Date prévue ou réalisée du service.
-        rapport :
-            Rapport ou commentaire associé au service.
-        """
-        self._date_demande = date_demande
-        self._date_service = date_service
-        self._rapport = rapport
-
-    # --- Getters ---
+    def __init__(self, date_demande, date_service=None, rapport=None):
+        """Initialise un service avec ses informations de base."""
+        pass
 
     def get_date_demande(self):
         """Retourne la date de demande du service."""
-        return self._date_demande
+        pass
 
     def get_date_service(self):
         """Retourne la date de réalisation (ou prévue) du service."""
-        return self._date_service
+        pass
 
     def get_rapport(self):
-        """Retourne le rapport associé au service."""
-        return self._rapport
-
-    # --- Setters ---
+        """Retourne le rapport associé."""
+        pass
 
     def set_date_demande(self, date_demande):
-        """Modifie la date de demande du service."""
-        self._date_demande = date_demande
+        """Modifie la date de demande."""
+        pass
 
     def set_date_service(self, date_service):
-        """Modifie la date de réalisation (ou prévue) du service."""
-        self._date_service = date_service
+        """Modifie la date de réalisation."""
+        pass
 
     def set_rapport(self, rapport):
-        """Modifie le rapport associé au service."""
-        self._rapport = rapport
+        """Modifie le rapport associé."""
+        pass
 
     def __repr__(self):
-        """Représentation textuelle."""
-        return (f"<Service demande={self._date_demande}, "
-                f"service={self._date_service}, "
-                f"rapport={repr(self._rapport)}>")
+        """Représentation textuelle du service."""
+        pass

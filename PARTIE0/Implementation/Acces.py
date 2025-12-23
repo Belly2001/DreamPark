@@ -1,105 +1,126 @@
-from datetime import datetime
-
+# Acces.py
 class Acces:
     """
-    Point d'accès relié à un Parking, avec caméra, borne, panneau.
+    Cette classe représente un point d’accès (entrée ou sortie) du parking DreamPark.
 
-    Attributs
-    ---------
-    idAcces : str
-        Identifiant de l'accès.
-    parking : Parking
-        Référence vers le parking.
-    camera : Camera | None
-        Caméra de lecture de plaque (optionnelle).
-    borne : BorneTicket | None
-        Borne de ticket/paiement (optionnelle).
-    panneau : PanneauAffichage | None
-        Panneau d'information (optionnel).
-    barriereFermee : bool
-        État de la barrière.
+    Un accès orchestre les interactions entre :
+    - une caméra (lecture de plaque / mesures),
+    - une borne (ticket / paiement),
+    - un téléporteur (déplacement logique du véhicule),
+    - un panneau (information client),
+    - et le parking (réservation/occupation/libération des places).
+
+    L’objectif est de modéliser le déroulement des use cases :
+    - Se garer (entrée),
+    - Reprendre sa voiture (sortie),
+    - et éventuellement des variantes (services, abonnements…).
     """
 
-    def __init__(self, idAcces, parking, camera=None, borne=None, panneau=None):
-        self.idAcces = idAcces
-        self.parking = parking
-        self.camera = camera
-        self.borne = borne
-        self.panneau = panneau
-        self.barriereFermee = True
+    def __init__(self, idAcces, parking, camera=None, borne=None, panneau=None, teleporteur=None):
+        """
+        Constructeur de la classe Acces.
+
+        Initialise un accès avec :
+        - un identifiant,
+        - une référence vers le parking,
+        - et des composants optionnels (caméra, borne, panneau, téléporteur).
+
+        Cette méthode sert uniquement à configurer l’accès.
+        """
+        pass
+
+    # ----- Getters -----
+
+    def getIdAcces(self):
+        """Retourne l’identifiant de l’accès."""
+        pass
+
+    def getParking(self):
+        """Retourne le parking associé à cet accès."""
+        pass
+
+    def getCamera(self):
+        """Retourne la caméra de l’accès (ou None)."""
+        pass
+
+    def getBorne(self):
+        """Retourne la borne de l’accès (ou None)."""
+        pass
+
+    def getPanneau(self):
+        """Retourne le panneau de l’accès (ou None)."""
+        pass
+
+    def getTeleporteur(self):
+        """Retourne le téléporteur de l’accès (ou None)."""
+        pass
 
     # ----- Barrière -----
 
     def ouvrirBarriere(self):
-        self.barriereFermee = False
+        """
+        Ouvre la barrière de l’accès.
+
+        Dans une version simple, cette méthode ne fait que modifier un état interne.
+        """
+        pass
 
     def fermerBarriere(self):
-        self.barriereFermee = True
+        """
+        Ferme la barrière de l’accès.
 
-    # ----- Scénarios -----
+        Dans une version simple, cette méthode ne fait que modifier un état interne.
+        """
+        pass
+
+    def estBarriereFermee(self):
+        """
+        Indique si la barrière est actuellement fermée.
+
+        Retour
+        ------
+        bool
+        """
+        pass
+
+    # ----- Use cases -----
 
     def admettreEntree(self, client, voiture, dateArrivee=None):
         """
-        Entrée d'un véhicule :
-        - caméra lit la plaque (si présente)
-        - parking gare la voiture (création Placement)
-        - borne délivre un ticket (si présente)
-        - panneau affiche les places libres (si présent)
-        - barrière s'ouvre puis se referme
+        Réalise le use case « Se garer ».
+
+        Rôle attendu (fonctionnel) :
+        - la caméra identifie le véhicule (si présente),
+        - le parking cherche/assigne une place compatible,
+        - la borne délivre un ticket (si présente),
+        - le téléporteur place la voiture sur la place (si présent),
+        - le panneau affiche l’état des places (si présent),
+        - la barrière s’ouvre puis se referme.
+
+        Retour
+        ------
+        str : message de résultat (succès/refus), ou un objet Ticket selon votre modèle.
         """
-        if self.camera is not None:
-            plaque = self.camera.capturerPlaque(voiture)
-        else:
-            plaque = voiture.immatriculation
+        pass
 
-        placement = self.parking.garerVoiture(
-            voiture,
-            dateArrivee if dateArrivee is not None else datetime.now()
-        )
-        if placement is None:
-            return f"[ACCES {self.idAcces}] ENTREE refusée : aucune place"
-
-        if self.borne is not None:
-            ticket = self.borne.delivrerTicket(client)
-        else:
-            ticket = "T-NA"
-
-        if self.panneau is not None:
-            _ = self.panneau.afficherPlacesDisponibles(self.parking)
-
-        self.ouvrirBarriere()
-        message = (
-            f"[ACCES {self.idAcces}] ENTREE plaque={plaque} "
-            f"-> place {placement.getPlace().getNumero()} | ticket={ticket}"
-        )
-        self.fermerBarriere()
-        return message
-
-    def enregistrerSortie(self, numeroPlace, client, dateSortie=None):
+    def enregistrerSortie(self, ticket, client=None, dateSortie=None):
         """
-        Sortie d'un véhicule :
-        - parking libère la place (clôture Placement)
-        - calcul du montant
-        - paiement via borne (si présente)
-        - barrière s'ouvre puis se referme
+        Réalise le use case « Reprendre sa voiture ».
+
+        Rôle attendu (fonctionnel) :
+        - contrôle/lecture du ticket via la borne,
+        - activation du téléporteur pour récupérer le véhicule,
+        - libération de la place côté parking,
+        - calcul du montant et paiement via la borne,
+        - mise à jour de l’affichage,
+        - ouverture/fermeture de la barrière.
+
+        Retour
+        ------
+        str : message de résultat (ou tuple voiture/montant selon votre architecture).
         """
-        placement = self.parking.libererPlace(
-            numeroPlace,
-            dateSortie if dateSortie is not None else datetime.now()
-        )
-        if placement is None:
-            return f"[ACCES {self.idAcces}] SORTIE refusée : place {numeroPlace} libre"
+        pass
 
-        montant = self.parking.calculerMontant(placement)
-
-        if self.borne is not None:
-            paiement = self.borne.proposerPaiement(montant)
-        else:
-            paiement = f"Montant à payer : {montant} € (pas de borne)"
-
-        self.ouvrirBarriere()
-        message = (
-            f"[ACCES {self.idAcces}] SORTIE place={numeroPlace} | {paiement}"
-        )
-        self.fermerBarriere()
-        return message
+    def __repr__(self):
+        """Retourne une représentation textuelle de l’accès (débogage)."""
+        pass

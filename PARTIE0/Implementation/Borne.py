@@ -1,60 +1,60 @@
-from datetime import datetime
-
+# BorneTicket.py
 class BorneTicket:
     """
-    Borne de ticket/paiement à l'entrée/sortie.
+    Cette classe représente une borne à l’entrée/sortie du parking.
 
-    Attributs
-    ---------
-    idBorne : str
-        Identifiant de la borne.
-    enService : bool
-        True si la borne est opérationnelle.
+    Rôle fonctionnel :
+    - délivrer un ticket à l’entrée,
+    - permettre le paiement à la sortie,
+    - éventuellement imprimer ou afficher des informations.
     """
 
     def __init__(self, idBorne, enService=True):
-        self.idBorne = idBorne
-        self.enService = enService
-
-    # ----- Getters -----
+        """
+        Initialise une borne avec un identifiant et un état de fonctionnement.
+        """
+        pass
 
     def getIdBorne(self):
-        """Retourne l'identifiant de la borne."""
-        return self.idBorne
+        """Retourne l’identifiant de la borne."""
+        pass
 
     def getEnService(self):
         """Indique si la borne est opérationnelle."""
-        return self.enService
-
-    # ----- Méthodes -----
+        pass
 
     def delivrerTicket(self, client):
         """
-        Génère un identifiant de ticket simple.
+        Délivre un ticket d’entrée.
+
+        Fonctionnellement, le ticket sert à :
+        - identifier la place/placement,
+        - autoriser la récupération du véhicule à la sortie.
 
         Retour
         ------
-        str : identifiant de ticket
-        Supposé : client.idClient existe.
+        Ticket ou str : selon votre modèle de ticket.
         """
-        horodatage = datetime.now().strftime("%Y%m%d%H%M%S")
-        return f"T-{self.idBorne}-{client.idClient}-{horodatage}"
+        pass
 
-    def imprimerTicket(self, ticketId):
-        """Retourne un message comme si le ticket était imprimé."""
-        return f"Ticket imprimé : {ticketId}"
-
-    def proposerPaiement(self, montant):
+    def imprimerTicket(self, ticket):
         """
-        Simule un paiement sur la borne.
+        Imprime (ou simule l’impression) d’un ticket.
 
         Retour
         ------
-        str : message de résultat
+        str : message d’impression.
         """
-        if not self.enService:
-            return "Borne hors service"
-        return f"Paiement accepté : {float(montant):.2f} €"
+        pass
+
+    def proposerPaiement(self, montant, modePaiement=None):
+        """
+        Propose un paiement pour un montant donné.
+
+        Si la borne est hors service, la méthode doit renvoyer une information d’échec.
+        """
+        pass
 
     def __repr__(self):
-        return f"<BorneTicket id={self.idBorne}, enService={self.enService}>"
+        """Représentation textuelle de la borne."""
+        pass

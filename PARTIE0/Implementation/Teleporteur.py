@@ -1,61 +1,41 @@
+# Teleporteur.py
 class Teleporteur:
     """
-    Service technique qui assigne ou retire une voiture d'une place.
+    Cette classe représente le service technique de déplacement des véhicules.
 
-    Attributs
-    ---------
-    idTeleporteur : str
-        Identifiant du téléporteur.
+    Dans DreamPark, le téléporteur simule :
+    - le fait de garer physiquement un véhicule sur une place,
+    - ou de le retirer pour le rendre au client.
     """
 
     def __init__(self, idTeleporteur="TP-001"):
-        """
-        Initialise un téléporteur.
-
-        Parameters
-        ----------
-        idTeleporteur : str
-            Identifiant du téléporteur.
-        """
-        self.idTeleporteur = idTeleporteur
-
-    # ----- Getters -----
+        """Initialise un téléporteur avec un identifiant."""
+        pass
 
     def getIdTeleporteur(self):
-        """Retourne l'identifiant du téléporteur."""
-        return self.idTeleporteur
-
-    # ----- Méthodes -----
+        """Retourne l’identifiant du téléporteur."""
+        pass
 
     def teleporterVersPlace(self, voiture, place):
         """
-        Associe logiquement la voiture à la place (simulation).
-
-        Supposé :
-        - voiture.immatriculation existe
-        - place.getNumero() existe
+        Assigne logiquement un véhicule à une place.
 
         Retour
         ------
-        str : message d'action
+        str : message d’action (simulation).
         """
-        plaque = voiture.immatriculation
-        numero = place.getNumero()
-        return f"[{self.idTeleporteur}] Voiture '{plaque}' assignée à la place {numero}"
+        pass
 
     def retirerDeLaPlace(self, place):
         """
-        Simule le retrait d'un véhicule d'une place.
-
-        Supposé :
-        - place.getNumero() existe
+        Retire logiquement un véhicule d’une place.
 
         Retour
         ------
-        str : message d'action
+        str : message d’action (simulation).
         """
-        numero = place.getNumero()
-        return f"[{self.idTeleporteur}] Véhicule retiré de la place {numero}"
+        pass
 
     def __repr__(self):
-        return f"<Teleporteur id={self.idTeleporteur}>"
+        """Représentation textuelle du téléporteur."""
+        pass

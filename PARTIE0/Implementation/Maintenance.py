@@ -1,47 +1,31 @@
-
-from __future__ import annotations
-from typing import Optional
-from datetime import datetime
-from Implementation.Service import Service
+# Maintenance.py
+from Service import Service
 
 class Maintenance(Service):
     """
-    Partie 0 — Spécification (squelette sans logique).
-    Représente un service de maintenance effectué sur un véhicule.
+    Cette classe représente un service de maintenance.
 
-    Exemples : révision, réparation, contrôle technique interne, etc.
-
-    Attributs (spécification)
-    -------------------------
-    _type_maintenance : Optional[str]
-        Type de maintenance (optionnel).
+    Rôle fonctionnel :
+    - spécialiser Service en ajoutant le type de maintenance
+      (réparation, révision, contrôle, etc.).
     """
 
-    def __init__(
-        self,
-        date_demande: datetime,
-        date_service: Optional[datetime] = None,
-        rapport: Optional[str] = None,
-        type_maintenance: Optional[str] = None,
-    ) -> None:
-        """Initialisation — sans logique (Partie 0)."""
+    def __init__(self, date_demande, date_service=None, rapport=None, type_maintenance=None):
+        """Initialise une maintenance (spécialisation d’un service)."""
         pass
 
-    def effectuerMaintenance(self) -> None:
-        """
-        Effectue la maintenance (spécification).
-        Post-condition (spec) : la trace/rapport est mis à jour.
-        """
+    def effectuerMaintenance(self):
+        """Marque la maintenance comme effectuée (mise à jour du rapport/statut)."""
         pass
 
-    def gettypeMaintenance(self) -> Optional[str]:
-        """Retourne le type de maintenance (ou None)."""
+    def gettypeMaintenance(self):
+        """Retourne le type de maintenance."""
         pass
 
-    def settypeMaintenance(self, type_maintenance: Optional[str]) -> None:
+    def settypeMaintenance(self, type_maintenance):
         """Modifie le type de maintenance."""
         pass
 
-    def __repr__(self) -> str:
-        """Représentation textuelle (spécification)."""
+    def __repr__(self):
+        """Représentation textuelle de la maintenance."""
         pass

@@ -1,51 +1,45 @@
+# Camera.py
 class Camera:
     """
-    Caméra installée à un accès du parking.
+    Cette classe représente une caméra installée à un accès du parking.
 
-    Attributs
-    ---------
-    idCamera : str
-        Identifiant de la caméra.
-    zone : str | None
-        Zone surveillée (ex. "ACCES_NORD"), optionnelle.
+    Rôle fonctionnel :
+    - lire l’immatriculation,
+    - éventuellement mesurer des dimensions du véhicule (longueur/hauteur).
     """
 
     def __init__(self, idCamera, zone=None):
-        self.idCamera = idCamera
-        self.zone = zone
-
-    # ----- Getters -----
+        """Initialise une caméra avec identifiant et zone optionnelle."""
+        pass
 
     def getIdCamera(self):
-        """Retourne l'identifiant de la caméra."""
-        return self.idCamera
+        """Retourne l’identifiant de la caméra."""
+        pass
 
     def getZone(self):
         """Retourne la zone surveillée (ou None)."""
-        return self.zone
-
-    # ----- Méthodes -----
+        pass
 
     def capturerPlaque(self, voiture):
         """
-        Retourne la plaque d'immatriculation lue sur la voiture.
-        Supposé : voiture.immatriculation existe.
-        """
-        return voiture.immatriculation
-
-    def capturerMesuresVehicule(self, voiture):
-        """
-        Retourne des mesures simples du véhicule.
+        Lit la plaque du véhicule.
 
         Retour
         ------
-        dict : {'hauteur': float, 'longueur': float}
-        Supposé : voiture.hauteur et voiture.longueur existent.
+        str : immatriculation lue.
         """
-        return {
-            "hauteur": voiture.hauteur,
-            "longueur": voiture.longueur
-        }
+        pass
+
+    def capturerMesuresVehicule(self, voiture):
+        """
+        Récupère des mesures simples du véhicule.
+
+        Retour
+        ------
+        dict : informations de dimensions (selon votre modèle).
+        """
+        pass
 
     def __repr__(self):
-        return f"<Camera id={self.idCamera}, zone={self.zone}>"
+        """Représentation textuelle de la caméra."""
+        pass
