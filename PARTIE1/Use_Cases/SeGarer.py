@@ -1,5 +1,6 @@
 from datetime import datetime
-from Models.Ticket import Ticket
+from PARTIE1.Models.Ticket import Ticket
+
 
 def se_garer(parking, voiture, client=None):
     """
