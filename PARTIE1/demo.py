@@ -13,7 +13,7 @@ parking.ajouterPlace(Place(3, 5.0, 2.1))  # une place plus grande
 voitures = [
     Voiture("AA-111-AA", 4.0, 1.6),  # ok (place 2 ou 1)
     Voiture("BB-222-BB", 4.6, 1.8),  # ok (place 1 ou 3)
-    Voiture("CC-333-CC", 5.2, 1.9),  # trop longue pour 1/2/3 -> peut échouer selon tes tailles
+    Voiture("CC-333-CC", 5.2, 1.9),  # trop longue pour 1/2/3 
     Voiture("DD-444-DD", 3.8, 1.65), # ok si encore une place libre
 ]
 

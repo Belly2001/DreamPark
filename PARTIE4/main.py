@@ -1,0 +1,42 @@
+from PARTIE4.Controllers.console_controller import ConsoleController
+from PARTIE4.Views.Console_view import ConsoleView
+
+from PARTIE1.Models.Parking import Parking
+from PARTIE1.Models.Place import Place
+
+
+def initialiser_parking():
+    parking = Parking("DreamPark")
+    parking.ajouterPlace(Place(1, 4.5, 1.9))
+    parking.ajouterPlace(Place(2, 4.0, 1.7))
+    parking.ajouterPlace(Place(3, 5.0, 2.0))
+    return parking
+
+
+def main():
+    parking = initialiser_parking()
+
+    view = ConsoleView()
+    controller = ConsoleController(parking, view)  
+
+    while True:
+        view.afficher_titre()
+        view.afficher_menu()
+
+        choix = view.demander_choix()
+
+        if choix == "1":
+            controller.entrer_voiture()
+        elif choix == "2":
+            controller.sortir_voiture()
+        elif choix == "3":
+            controller.afficher_statistiques()
+        elif choix == "4":
+            print("Au revoir!")
+            break
+        else:
+            print("Choix invalide")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,5 @@
 from datetime import datetime
-from Models.Parking import Parking
+from PARTIE1.Models.Parking import Parking
 
 
 def reprendre_voiture(ticket, dateSortie=None):
