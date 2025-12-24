@@ -7,9 +7,31 @@ from PARTIE1.Models.Place import Place
 
 def initialiser_parking():
     parking = Parking("DreamPark")
-    parking.ajouterPlace(Place(1, 4.5, 1.9))
-    parking.ajouterPlace(Place(2, 4.0, 1.7))
-    parking.ajouterPlace(Place(3, 5.0, 2.0))
+
+    numero = 1
+
+    # -------------------------
+    # Niveau 0 : petites places
+    # -------------------------
+    for _ in range(8):   # 8 places
+        parking.ajouterPlace(Place(numero, 4.0, 1.7))
+        numero += 1
+
+    # -------------------------
+    # Niveau 1 : places moyennes
+    # -------------------------
+    for _ in range(7):   # 7 places
+        parking.ajouterPlace(Place(numero, 4.5, 1.9))
+        numero += 1
+
+    # -------------------------
+    # Niveau 2 : grandes places
+    # -------------------------
+    for _ in range(5):   # 5 places
+        parking.ajouterPlace(Place(numero, 5.0, 2.2))
+        numero += 1
+
+    # Total = 8 + 7 + 5 = 20 places
     return parking
 
 
@@ -32,7 +54,7 @@ def main():
         elif choix == "3":
             controller.afficher_statistiques()
         elif choix == "4":
-            print("Au revoir!")
+            print("Au revoir 👋")
             break
         else:
             print("Choix invalide")
