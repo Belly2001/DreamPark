@@ -1,29 +1,21 @@
 from datetime import datetime
-from PARTIE1.Models.Parking import Parking
 
 
-def reprendre_voiture(ticket, dateSortie=None):
+def reprendre_voiture(parking, ticket, dateSortie=None):
     """
-    Implémentation du use case : Reprendre la voiture.
+    Use case : Reprendre une voiture à partir d'un ticket.
+    Retourne (voiture, montant, placement_termine).
     """
+    numero_place = ticket.numeroPlace
+    placement = parking.trouverPlacement(numero_place)
 
-    # Récupération du parking (Singleton)
-    parking = Parking(None, None)
-
-    numero_place = ticket.getNumeroPlace()
-    placements_actifs = parking.getPlacementsActifs()
-
-    if numero_place not in placements_actifs:
+    if placement is None:
         raise Exception("Aucun placement actif associé à ce ticket")
 
-    placement = placements_actifs[numero_place]
+    # On libère la place -> renvoie le placement terminé (dateFin posée)
+    placement_termine = parking.libererPlace(numero_place, dateSortie or datetime.now())
 
-    # Calcul du montant dû
-    montant = parking.calculerMontant(placement)
+    # Calcul du montant après clôture
+    montant = parking.calculerMontant(placement_termine)
 
-    # Libération de la place
-    parking.libererPlace(numero_place, dateSortie or datetime.now())
-
-    voiture = placement.getVoiture()
-
-    return voiture, montant
+    return placement_termine.voiture, montant, placement_termine

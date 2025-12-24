@@ -1,6 +1,7 @@
 class Statistiques:
     """
     Gestion des statistiques du parking sans base de données.
+    (Compatible avec tes classes PARTIE1: Placement/Voiture sans getters.)
     """
 
     def __init__(self):
@@ -8,12 +9,20 @@ class Statistiques:
 
     def enregistrer_sortie(self, placement, montant):
         """
-        Enregistre un placement terminé.
+        Enregistre un placement terminé (placement != None).
         """
+        if placement is None:
+            raise Exception("Placement manquant pour les statistiques")
+
+        if placement.dateFin is None:
+            raise Exception("Le placement n'est pas terminé (dateFin manquante)")
+
+        duree = (placement.dateFin - placement.dateDebut).total_seconds() / 3600
+
         self.placements_termines.append({
-            "immatriculation": placement.getVoiture().getImmatriculation(),
-            "duree": placement.dureeHeures(),
-            "montant": montant
+            "immatriculation": placement.voiture.immatriculation,
+            "duree": duree,
+            "montant": float(montant)
         })
 
     def nombre_voitures(self):

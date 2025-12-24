@@ -17,7 +17,7 @@ def main():
     parking = initialiser_parking()
 
     view = ConsoleView()
-    controller = ConsoleController(parking, view)  
+    controller = ConsoleController(parking, view)
 
     while True:
         view.afficher_titre()

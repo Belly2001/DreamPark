@@ -1,8 +1,4 @@
 class ConsoleView:
-    """
-    Vue console du parking DreamPark.
-    """
-
     def afficher_titre(self):
         print("\n=== DREAMPARK – SYSTÈME DE PARKING ===")
 
@@ -13,7 +9,7 @@ class ConsoleView:
         print("4. Quitter")
 
     def demander_choix(self):
-        return input("Votre choix : ")
+        return input("Votre choix (1-4) : ")
 
     def demander_infos_voiture(self):
         imma = input("Immatriculation : ")
@@ -21,8 +17,8 @@ class ConsoleView:
         hauteur = float(input("Hauteur : "))
         return imma, longueur, hauteur
 
-    def demander_numero_place(self):
-        return int(input("Numéro de place (ticket) : "))
+    def demander_ticket(self):
+        return input("Entrez votre ticket (ex: T-1-23 ou 1) : ")
 
     def afficher_message(self, message):
         print(message)
@@ -31,7 +27,7 @@ class ConsoleView:
         print(f"→ Ticket délivré : {ticket.idTicket}")
 
     def afficher_restitution(self, voiture, montant):
-        print("→ Voiture restituée :", voiture.immatriculation)
+        print(f"→ Voiture restituée : {voiture.immatriculation}")
         print(f"→ Montant à payer : {montant:.2f} €")
 
     def afficher_statistiques(self, nb, ca, duree):

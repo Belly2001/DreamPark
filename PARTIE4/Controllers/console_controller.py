@@ -7,10 +7,6 @@ from PARTIE3.Models.Statistiques import Statistiques
 
 
 class ConsoleController:
-    """
-    Contrôleur principal de l'application console.
-    """
-
     def __init__(self, parking, view):
         self.parking = parking
         self.view = view
@@ -22,7 +18,7 @@ class ConsoleController:
             voiture = Voiture(imma, longueur, hauteur)
 
             self.view.afficher_message("→ Recherche d'une place...")
-            ticket = se_garer(self.parking, voiture)   # <-- parking
+            ticket = se_garer(self.parking, voiture)
 
             self.view.afficher_ticket(ticket)
 
@@ -31,12 +27,23 @@ class ConsoleController:
 
     def sortir_voiture(self):
         try:
-            numero_place = self.view.demander_numero_place()
-            ticket = Ticket("T-CONSOLE", numero_place)
+            ticket_str = self.view.demander_ticket()
 
-            voiture, montant = reprendre_voiture(self.parking, ticket)  # <-- parking
+            # Ticket complet ou numéro seul
+            if "-" in ticket_str:
+                parts = ticket_str.split("-")
+                if len(parts) < 3:
+                    raise Exception("Ticket invalide")
+                numero_place = int(parts[1])
+            else:
+                numero_place = int(ticket_str)
 
-            self.stats.enregistrer_sortie(placement=None, montant=montant)
+            ticket = Ticket(ticket_str, numero_place)
+
+            voiture, montant, placement_termine = reprendre_voiture(self.parking, ticket)
+
+            # ✅ Maintenant on passe un placement réel (pas None)
+            self.stats.enregistrer_sortie(placement_termine, montant)
 
             self.view.afficher_restitution(voiture, montant)
 
